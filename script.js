@@ -1,0 +1,1 @@
+(function(){var b=document.querySelector('[data-share]');if(b&&navigator.share){b.hidden=false;b.addEventListener('click',function(){navigator.share({title:document.title,url:location.href}).catch(function(){});});}})();
