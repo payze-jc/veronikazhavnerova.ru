@@ -1,2 +1,2 @@
 # veronikazhavnerova.ru
-Preview draft: personal site of a pediatrician (noindex)
+Personal site of pediatrician Veronika Zhavnerova
