@@ -14,8 +14,10 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="photo-480.webp" imagesrcset="photo-480.webp 480w, photo-640.webp 640w, photo.webp 900w" imagesizes="(max-width: 760px) 78vw, 420px" fetchpriority="high">
   <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js"></script>
   <title>Жавнерова Вероника Дмитриевна — врач-педиатр, Чердаклы, Ульяновская область</title>
   <meta name="description" content="Врач-педиатр участковый, Чердаклинская районная больница. В медицине с 2021 года. Первичная аккредитация по педиатрии (2026), ординатор УлГУ.">
   <link rel="canonical" href="https://veronikazhavnerova.ru/">
@@ -25,19 +27,22 @@
   <meta property="og:site_name" content="Жавнерова Вероника Дмитриевна">
   <meta property="og:title" content="Жавнерова Вероника Дмитриевна — врач-педиатр, Чердаклы, Ульяновская область">
   <meta property="og:description" content="Врач-педиатр участковый, Чердаклинская районная больница. В медицине с 2021 года. Первичная аккредитация по педиатрии (2026), ординатор УлГУ.">
-  <meta property="og:url" content="https://veronikazhavnerova.ru/">
-  <meta property="og:image" content="https://veronikazhavnerova.ru/og-preview.jpg">
-  <meta property="og:image:secure_url" content="https://veronikazhavnerova.ru/og-preview.jpg">
+  <!-- PREVIEW-BUILD: og:url, og:image, og:image:secure_url, twitter:image и vk:image временно указывают на предпросмотр https://olegpayze.ru/veronikazhavnerova.ru/, чтобы проверять пересылку. При запуске вернуть https://veronikazhavnerova.ru/ (см. launch/README.md). canonical остаётся на боевом домене. -->
+  <meta property="og:url" content="https://olegpayze.ru/veronikazhavnerova.ru/">
+  <meta property="og:image" content="https://olegpayze.ru/veronikazhavnerova.ru/og-preview.jpg">
+  <meta property="og:image:secure_url" content="https://olegpayze.ru/veronikazhavnerova.ru/og-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Жавнерова Вероника Дмитриевна, врач-педиатр, Чердаклы">
+  <meta property="og:image:alt" content="Жавнерова Вероника Дмитриевна, врач-педиатр, Чердаклинская районная больница">
   <meta property="profile:first_name" content="Вероника">
   <meta property="profile:last_name" content="Жавнерова">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Жавнерова Вероника Дмитриевна — врач-педиатр, Чердаклы, Ульяновская область">
   <meta name="twitter:description" content="Врач-педиатр участковый, Чердаклинская районная больница. В медицине с 2021 года. Первичная аккредитация по педиатрии (2026), ординатор УлГУ.">
-  <meta name="twitter:image" content="https://veronikazhavnerova.ru/og-preview.jpg">
+  <meta property="vk:image" content="https://olegpayze.ru/veronikazhavnerova.ru/og-preview.jpg">
+  <meta name="twitter:image" content="https://olegpayze.ru/veronikazhavnerova.ru/og-preview.jpg">
+  <meta name="twitter:image:alt" content="Жавнерова Вероника Дмитриевна, врач-педиатр, Чердаклинская районная больница">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -150,15 +155,20 @@
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
-  <header class="top">
+  <header class="top" id="site-header">
     <div class="wrap top-in">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">В</span><span class="brand-name">В. Д. Жавнерова</span></a>
-      <nav class="nav" aria-label="Разделы страницы">
-        <a href="#about">О враче</a>
-        <a href="#work">Место работы</a>
-        <a href="#education">Образование</a>
-        <a href="#platforms">Платформы</a>
-        <a href="#contacts">Контакты</a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" hidden>
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span><span class="nav-toggle-text">Меню</span>
+      </button>
+      <nav class="nav" id="nav-menu" aria-label="Разделы страницы">
+        <ul class="nav-list">
+          <li><a href="#about">О враче</a></li>
+          <li><a href="#work">Место работы</a></li>
+          <li><a href="#education">Образование</a></li>
+          <li><a href="#platforms">Профили</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
       </nav>
     </div>
   </header>
@@ -178,7 +188,7 @@
         </div>
         <figure class="hero-photo">
           <!-- TODO(фото): сейчас стоит временная заглушка. Положить студийное фото и запустить tools/process-photo.py (см. launch/README.md) -->
-          <div class="arch"><img src="photo.webp" srcset="photo-480.webp 480w, photo.webp 900w" sizes="(max-width: 760px) 78vw, 420px" width="900" height="1125" alt="Жавнерова Вероника Дмитриевна, врач-педиатр" fetchpriority="high"></div>
+          <div class="arch"><img src="photo.webp" srcset="photo-480.webp 480w, photo-640.webp 640w, photo.webp 900w" sizes="(max-width: 760px) 78vw, 420px" width="900" height="1125" alt="Жавнерова Вероника Дмитриевна, врач-педиатр" fetchpriority="high"></div>
           <figcaption class="badge"><strong>2021</strong><span>год начала работы в медицине</span></figcaption>
         </figure>
       </div>
@@ -279,6 +289,5 @@
       <p><button type="button" class="share" data-share hidden>Поделиться страницей</button></p>
     </div>
   </footer>
-  <script src="script.js" defer></script>
 </body>
 </html>
